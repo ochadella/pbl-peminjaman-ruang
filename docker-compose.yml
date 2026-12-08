@@ -1,3 +1,4 @@
+
 services:
   db:
     image: postgres:17-alpine
@@ -5,10 +6,10 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${DB_USER:-postgres}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-ruangku_dev_password}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD wajib diisi di file .env}
       POSTGRES_DB: ${DB_NAME:-ruangku}
     ports:
-      - "5432:5432"
+      - "5434:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -24,10 +25,13 @@ services:
     env_file:
       - .env
     environment:
+      APP_PORT: 3000
       DB_HOST: db
       DB_PORT: 5432
-      DB_PASSWORD: ${DB_PASSWORD:-ruangku_dev_password}
-      APP_PORT: 3000
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD wajib diisi di file .env}
+      DB_NAME: ${DB_NAME:-ruangku}
+      DB_SSLMODE: disable
     ports:
       - "3000:3000"
     depends_on:
